@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EmojiCoder</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<script defer src="app.js"></script>
+</head>
+
+<body>
+
+<header>
+    <h1>EmojiCoder</h1>
+    <button id="toggleDark">🌙</button>
+</header>
+
+<main>
+    <label class="label">Escolha uma opção:</label>
+    <select id="modo">
+        <option value="codificar">Codificar Mensagem</option>
+        <option value="descodificar">Descodificar Mensagem</option>
+    </select>
+
+    <label class="label">Digite sua mensagem:</label>
+    <textarea id="entrada" placeholder="Escreva aqui..."></textarea>
+
+    <button class="btn" onclick="processar()">Executar</button>
+
+    <h3>Resultado:</h3>
+    <div id="resultado" class="resultado"></div>
+
+    <div class="actions">
+        <button id="copyBtn" class="mini-btn">📋 Copiar</button>
+        <button id="downloadBtn" class="mini-btn">⬇️ Baixar TXT</button>
+        <button id="shareBtn" class="mini-btn">📤 WhatsApp</button>
+    </div>
+</main>
+
+</body>
+</html>
