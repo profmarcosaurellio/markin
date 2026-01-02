@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Memorização - Adapta</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #a8dadc, #457b9d, #1d3557); /* Gradiente azul/cinza */
+            color: #f1faee;
+            overflow: hidden; /* Evita barras de rolagem desnecessárias */
+        }
+
+        .container {
+            background-color: rgba(29, 53, 87, 0.9); /* Azul escuro semi-transparente */
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.8em; /* Fonte grande para o título */
+            margin-bottom: 30px;
+            color: #a8dadc; /* Azul claro para destaque */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .test-area {
+            background-color: rgba(241, 250, 238, 0.1); /* Camada mais clara semi-transparente */
+            padding: 30px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(241, 250, 238, 0.2);
+        }
+
+        .question-type {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: #f1faee;
+            font-weight: 300;
+        }
+
+        .question-display {
+            font-size: 3.5em; /* Fonte muito grande para a pergunta */
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #e63946; /* Vermelho para a pergunta */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            min-height: 1.5em; /* Garante altura consistente */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .user-answer {
+            width: calc(100% - 40px);
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.5em; /* Fonte grande para o input */
+            background-color: #f1faee;
+            color: #1d3557;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .user-answer::placeholder {
+            color: #a8dadc;
+        }
+
+        .user-answer:focus {
+            box-shadow: 0 0 0 3px #457b9d, inset 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .action-button {
+            background-color: #457b9d; /* Azul médio */
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.4em; /* Fonte grande para os botões */
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            margin: 5px;
+        }
+
+        .action-button:hover {
+            background-color: #3b6b89; /* Azul mais escuro ao passar o mouse */
+            transform: translateY(-2px);
+        }
+
+        .action-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .action-button.submit {
+            background-color: #e63946; /* Vermelho para o botão de verificar */
+        }
+        .action-button.submit:hover {
+            background-color: #c9323f;
+        }
+
+        .action-button.next {
+            background-color: #2a9d8f; /* Azul-esverdeado para o próximo */
+        }
+        .action-button.next:hover {
+            background-color: #217e73;
+        }
+
+        .action-button.start {
+            background-color: #00b894; /* Verde brilhante para iniciar */
+        }
+        .action-button.start:hover {
+            background-color: #00997a;
+        }
+
+        .feedback-display {
+            font-size: 1.6em; /* Fonte grande para o feedback */
+            margin-top: 25px;
+            min-height: 2em; /* Garante altura consistente */
+            color: #f1faee; /* Cor padrão do feedback */
+            font-weight: 500;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .feedback-correct {
+            color: #2a9d8f; /* Verde para correto */
+        }
+
+        .feedback-incorrect {
+            color: #e63946; /* Vermelho para incorreto */
+        }
+
+        /* Media queries para responsividade */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+            }
+            .question-display {
+                font-size: 2.8em;
+            }
+            .user-answer {
+                font-size: 1.2em;
+                padding: 12px 15px;
+            }
+            .action-button {
+                font-size: 1.2em;
+                padding: 12px 25px;
+            }
+            .feedback-display {
+                font-size: 1.3em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px;
+                border-radius: 10px;
+            }
+            h1 {
+                font-size: 1.8em;
+                margin-bottom: 20px;
+            }
+            .question-display {
+                font-size: 2.2em;
+                margin-bottom: 20px;
+            }
+            .user-answer {
+                font-size: 1em;
+                padding: 10px 15px;
+                margin-bottom: 20px;
+            }
+            .action-button {
+                font-size: 1em;
+                padding: 10px 20px;
+                display: block; /* Empilha botões em telas pequenas */
+                width: calc(100% - 10px);
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .feedback-display {
+                font-size: 1.1em;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Teste de Memorização 🧠</h1>
+        <div class="test-area">
+            <p id="question-type" class="question-type"></p>
+            <div id="question-display" class="question-display">Pressione "Iniciar Teste"</div>
+            <input type="text" id="user-answer" class="user-answer" placeholder="Digite sua resposta aqui...">
+            <button id="submit-button" class="action-button submit">Verificar</button>
+            <div id="feedback-display" class="feedback-display"></div>
+            <button id="next-button" class="action-button next" style="display: none;">Próxima Pergunta</button>
+            <button id="start-button" class="action-button start">Iniciar Teste</button>
+        </div>
+    </div>
+
+    <script>
+        // Dados da tabela fornecida, com caracteres especiais corrigidos
+        const data = [
+            { numero: 1, palavra: "TIO" }, { numero: 2, palavra: "NOÉ" }, { numero: 3, palavra: "MÃE" }, { numero: 4, palavra: "RIO" },
+            { numero: 5, palavra: "LEI" }, { numero: 6, palavra: "CHÁ" }, { numero: 7, palavra: "CÃO" }, { numero: 8, palavra: "OVO" },
+            { numero: 9, palavra: "PAI" }, { numero: 10, palavra: "TAÇA" }, { numero: 11, palavra: "TETO" }, { numero: 12, palavra: "TÊNIA" },
+            { numero: 13, palavra: "TIME" }, { numero: 14, palavra: "TIRO" }, { numero: 15, palavra: "TELÃO" }, { numero: 16, palavra: "TACHA" },
+            { numero: 17, palavra: "TACO" }, { numero: 18, palavra: "TV" }, { numero: 19, palavra: "TÁBUA" }, { numero: 20, palavra: "NOZ" },
+            { numero: 21, palavra: "NETA" }, { numero: 22, palavra: "NENÉM" }, { numero: 23, palavra: "NOME" }, { numero: 24, palavra: "NORA" },
+            { numero: 25, palavra: "NILO" }, { numero: 26, palavra: "NICHO" }, { numero: 27, palavra: "NUCA" }, { numero: 28, palavra: "NAVE" },
+            { numero: 29, palavra: "NABO" }, { numero: 30, palavra: "MASSA" }, { numero: 31, palavra: "MATO" }, { numero: 32, palavra: "MANA" },
+            { numero: 33, palavra: "MAMÃO" }, { numero: 34, palavra: "MARA" }, { numero: 35, palavra: "MULA" }, { numero: 36, palavra: "MACHO" },
+            { numero: 37, palavra: "MACA" }, { numero: 38, palavra: "MV" }, { numero: 39, palavra: "MAPA" }, { numero: 40, palavra: "RAÇA" },
+            { numero: 41, palavra: "RATO" }, { numero: 42, palavra: "RENA" }, { numero: 43, palavra: "ROMA" }, { numero: 44, palavra: "RARO" },
+            { numero: 45, palavra: "RALO" }, { numero: 46, palavra: "RACHA" }, { numero: 47, palavra: "RICA" }, { numero: 48, palavra: "RV" },
+            { numero: 49, palavra: "RABO" }, { numero: 50, palavra: "LAÇO" }, { numero: 51, palavra: "LATA" }, { numero: 52, palavra: "LENA" },
+            { numero: 53, palavra: "LAMA" }, { numero: 54, palavra: "LOIRA" }, { numero: 55, palavra: "LALA" }, { numero: 56, palavra: "LIXO" },
+            { numero: 57, palavra: "LAKA" }, { numero: 58, palavra: "LUVA" }, { numero: 59, palavra: "LUPA" }, { numero: 60, palavra: "CHASSI" },
+            { numero: 61, palavra: "CHATO" }, { numero: 62, palavra: "CHINA" }, { numero: 63, palavra: "CHAMA" }, { numero: 64, palavra: "XARÁ" },
+            { numero: 65, palavra: "CHULÉ" }, { numero: 66, palavra: "CHUCHU" }, { numero: 67, palavra: "CHICO" }, { numero: 68, palavra: "CHAVE" },
+            { numero: 69, palavra: "CHAPA" }, { numero: 70, palavra: "CAOS" }, { numero: 71, palavra: "CTI" }, { numero: 72, palavra: "CANA" },
+            { numero: 73, palavra: "CAMA" }, { numero: 74, palavra: "CARA" }, { numero: 75, palavra: "KILO" }, { numero: 76, palavra: "CAIXA" },
+            { numero: 77, palavra: "KAKA" }, { numero: 78, palavra: "COVA" }, { numero: 79, palavra: "CAPA" }, { numero: 80, palavra: "VOZ" },
+            { numero: 81, palavra: "VULTO" }, { numero: 82, palavra: "VANIA" }, { numero: 83, palavra: "VM" }, { numero: 84, palavra: "VARA" },
+            { numero: 85, palavra: "VELA" }, { numero: 86, palavra: "VIXE" }, { numero: 87, palavra: "VACA" }, { numero: 88, palavra: "VOVÔ" },
+            { numero: 89, palavra: "VIP" }, { numero: 90, palavra: "PAZ" }, { numero: 91, palavra: "PT" }, { numero: 92, palavra: "PENA" },
+            { numero: 93, palavra: "PM" }, { numero: 94, palavra: "PARÁ" }, { numero: 95, palavra: "PELO" }, { numero: 96, palavra: "PEIXE" },
+            { numero: 97, palavra: "PC" }, { numero: 98, palavra: "PV" }, { numero: 99, palavra: "PAPA" }, { numero: 100, palavra: "TAÇAS" }
+        ];
+
+        let currentQuestion = null; // Armazena o item de dados atual {numero, palavra}
+        let currentTestType = ''; // 'numberToWord' ou 'wordToNumber'
+        let lastQuestionIndex = -1; // Para evitar repetição imediata
+        let availableIndices = []; // Para garantir que todas as perguntas sejam eventualmente feitas
+
+        // Referências aos elementos HTML
+        const questionTypeDisplay = document.getElementById('question-type');
+        const questionDisplay = document.getElementById('question-display');
+        const userAnswerInput = document.getElementById('user-answer');
+        const submitButton = document.getElementById('submit-button');
+        const feedbackDisplay = document.getElementById('feedback-display');
+        const nextButton = document.getElementById('next-button');
+        const startButton = document.getElementById('start-button');
+
+        // Função para inicializar/reiniciar o teste
+        function initializeTest() {
+            availableIndices = Array.from({ length: data.length }, (_, i) => i); // Cria um array de índices [0, 1, ..., 99]
+            shuffleArray(availableIndices); // Embaralha os índices
+            lastQuestionIndex = -1;
+            feedbackDisplay.textContent = '';
+            feedbackDisplay.classList.remove('feedback-correct', 'feedback-incorrect');
+            userAnswerInput.value = '';
+            userAnswerInput.disabled = false;
+            submitButton.style.display = 'inline-block';
+            nextButton.style.display = 'none';
+            
+            // Esconde elementos do teste até que o botão "Iniciar" seja clicado
+            questionTypeDisplay.style.display = 'none';
+            questionDisplay.style.display = 'flex'; // Mantém flex para centralização
+            questionDisplay.textContent = 'Pressione "Iniciar Teste"'; // Mensagem inicial
+            userAnswerInput.style.display = 'none';
+            submitButton.style.display = 'none';
+            nextButton.style.display = 'none';
+            startButton.style.display = 'inline-block'; // Mostra o botão de iniciar
+        }
+
+        // Função para iniciar o jogo
+        function startGame() {
+            startButton.style.display = 'none'; // Esconde o botão de iniciar
+            // Mostra os elementos do teste
+            questionTypeDisplay.style.display = 'block';
+            userAnswerInput.style.display = 'block';
+            submitButton.style.display = 'inline-block';
+            userAnswerInput.focus(); // Foca no campo de input
+            generateQuestion(); // Gera a primeira pergunta
+        }
+
+        // Função para embaralhar um array (Fisher-Yates)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // Função para gerar uma nova pergunta
+        function generateQuestion() {
+            feedbackDisplay.textContent = '';
+            feedbackDisplay.classList.remove('feedback-correct', 'feedback-incorrect');
+            userAnswerInput.value = '';
+            userAnswerInput.disabled = false;
+            submitButton.style.display = 'inline-block';
+            nextButton.style.display = 'none';
+            userAnswerInput.focus(); // Foca no input novamente
+
+            // Garante que não haja repetição imediata e que todas as perguntas sejam usadas
+            let newIndex;
+            if (availableIndices.length === 0) {
+                // Se todas as perguntas foram feitas, re-embaralha o conjunto completo
+                availableIndices = Array.from({ length: data.length }, (_, i) => i);
+                shuffleArray(availableIndices);
+            }
+
+            // Pega um índice que não seja o último
+            let candidateIndex = availableIndices.pop(); // Pega do final do array embaralhado
+            if (candidateIndex === lastQuestionIndex && availableIndices.length > 0) {
+                // Se for o mesmo da última pergunta E ainda houver outras opções,
+                // coloca-o de volta e pega outro
+                availableIndices.unshift(candidateIndex); // Coloca de volta no início
+                candidateIndex = availableIndices.pop(); // Pega um diferente
+            }
+            newIndex = candidateIndex;
+            lastQuestionIndex = newIndex; // Atualiza o último índice
+
+            currentQuestion = data[newIndex];
+            currentTestType = Math.random() < 0.5 ? 'numberToWord' : 'wordToNumber'; // 50/50 de chance
+
+            if (currentTestType === 'numberToWord') {
+                questionTypeDisplay.textContent = 'Qual a palavra correspondente a este número?';
+                questionDisplay.textContent = currentQuestion.numero;
+            } else {
+                questionTypeDisplay.textContent = 'Qual o número correspondente a esta palavra?';
+                questionDisplay.textContent = currentQuestion.palavra;
+            }
+        }
+
+        // Função para verificar a resposta do usuário
+        function checkAnswer() {
+            const userAnswer = userAnswerInput.value.trim();
+            let correctAnswer;
+            let isCorrect;
+
+            if (currentTestType === 'numberToWord') {
+                correctAnswer = currentQuestion.palavra.trim();
+                // Compara ignorando maiúsculas/minúsculas e acentuações para palavras
+                isCorrect = userAnswer.localeCompare(correctAnswer, undefined, { sensitivity: 'base' }) === 0;
+            } else {
+                correctAnswer = String(currentQuestion.numero).trim(); // Converte número para string para comparação
+                isCorrect = userAnswer === correctAnswer; // Comparação estrita para números
+            }
+
+            feedbackDisplay.classList.remove('feedback-correct', 'feedback-incorrect');
+            if (isCorrect) {
+                feedbackDisplay.textContent = '✅ Correto! Muito bem!';
+                feedbackDisplay.classList.add('feedback-correct');
+            } else {
+                const displayCorrectAnswer = currentTestType === 'numberToWord' ?
+                                             `"${currentQuestion.numero}" é "${currentQuestion.palavra}"` :
+                                             `"${currentQuestion.palavra}" é "${currentQuestion.numero}"`;
+                feedbackDisplay.textContent = `❌ Incorreto. A resposta correta era: ${displayCorrectAnswer}`;
+                feedbackDisplay.classList.add('feedback-incorrect');
+            }
+
+            userAnswerInput.disabled = true; // Desabilita o input
+            submitButton.style.display = 'none'; // Esconde o botão de verificar
+            nextButton.style.display = 'inline-block'; // Mostra o botão de próxima pergunta
+            nextButton.focus(); // Foca no botão de próxima pergunta
+        }
+
+        // Event Listeners
+        startButton.addEventListener('click', startGame);
+        submitButton.addEventListener('click', checkAnswer);
+        nextButton.addEventListener('click', generateQuestion);
+
+        // Permitir ENTER para responder ou avançar
+          userAnswerInput.addEventListener('keydown', function(event) {
+           if (event.key === 'Enter') {
+             if (!userAnswerInput.disabled) {
+              checkAnswer();  // ENTER verifica a resposta
+             } else if (nextButton.style.display === 'inline-block') {
+            generateQuestion(); // ENTER avança para a próxima
+        }
+    }
+});
+
+        // Inicializa o teste quando a página é carregada
+        document.addEventListener('DOMContentLoaded', initializeTest);
+    </script>
+</body>
+</html>
